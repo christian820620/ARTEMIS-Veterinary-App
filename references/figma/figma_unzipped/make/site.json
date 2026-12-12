@@ -1,0 +1,10 @@
+{
+  "description": "This veterinary clinician web application streamlines patient management with features like clinical notes, messaging, and secure login for efficient care.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
