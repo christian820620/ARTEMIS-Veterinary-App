@@ -1,42 +1,18 @@
-# Implementation Status
+﻿# Implementation status
 
-## Current state
+Phase 5 delivers a local frontend demonstration. Sign in with **test / test**. Use fictional information only.
 
-The project has an initial Vite/React frontend foundation and a temporary development screen. Required frontend, 3D, lint, and test dependencies are installed and locked. There are no patient workflows, mock data services, or 3D viewer yet, and no backend integration has been implemented.
+| Area | Implemented | Boundary |
+| --- | --- | --- |
+| Sign-in | Exact credential check, error feedback, tab session, sign-out | Not production authentication or authorization |
+| Overview | Four fictional scheduled visits linked to records, summary cards, checklist and spotlight | Fixed demonstration schedule; checklist resets on leaving |
+| Directory | Search, species filter, add-patient dialog and record navigation | Added records are in memory |
+| Patient record | Owner and care details, history, diagnosis, treatment, clinical notes and viewer link | Unrecorded data is labeled rather than inferred |
+| Clinical notes | One editable SOAP note per patient, vitals, save draft and complete | No versioning, signing or durable storage |
+| Visualization | Patient-specific workspace and observations | No renderer, asset loading, camera interaction, annotations or surface highlighting |
 
-## Phase tracking
+Refresh retains the demo login but resets records and notes. Sign-out clears both. The original Figma source and model package are unchanged; no feline asset was added. Supabase, PostgreSQL and live PIMS integration remain deferred.
 
-- **Phase 4: Complete.** Project setup, reference analysis, documentation, frontend environment initialization, and temporary-screen verification are complete.
-- **Phase 5: Not started.** No production interface, patient workflow, mock service, or 3D viewer functionality has been implemented.
+Verification: the lint, Vitest and production build commands pass. Browser checks covered incorrect and correct credentials, Enter submission, refresh, sign-out, directory filters, adding a patient, profile tabs, saving and completing a note, and the viewer placeholder. Authenticated routes were loaded at 1440 and 820 CSS pixels without page-level horizontal overflow or observed browser console errors. The comparison is against exported components and CSS, not a hosted prototype or screenshot baseline.
 
-| Area | Status |
-| --- | --- |
-| Project context and PDD review | Documented in [PROJECT_CONTEXT.md](./PROJECT_CONTEXT.md) |
-| Requirements classification | Documented in [REQUIREMENTS.md](./REQUIREMENTS.md); detailed acceptance criteria remain incomplete |
-| Frontend architecture direction | Proposed in [ARCHITECTURE.md](./ARCHITECTURE.md); not implemented |
-| React/Vite foundation | Initialized in the workspace; temporary screen and client-side routing render |
-| Design tooling | Tailwind CSS v4 Vite plugin and custom global CSS configured |
-| Test/lint/build checks | `npm run test`, `npm run lint`, and `npm run build` pass |
-| Visual reference | Figma exported source and CSS reviewed; no accessible prototype URL or screenshots |
-| Canine model | GLB inspected; one mesh, no animation, no anatomical submeshes |
-| Static model serving | Vite serves the existing canine GLB from `public/models/` and includes it in production output; no viewer loads it yet |
-| Feline model | Deferred; no model supplied |
-| Frontend data | Fictional data and mock services are the direction; not implemented |
-| Backend | Supabase/PostgreSQL selected, but not implemented |
-| Authentication and PIMS | Deferred; not implemented |
-
-## Frontend readiness
-
-The frontend environment is initialized and verified. The next frontend phase can replace the temporary screen with approved Figma-inspired UI and add fictional data through mock services. The canine model can be used to explore camera controls, surface selection, markers, and annotations. Do not claim anatomical organ/layer selection from the current asset.
-
-The viewer should remain compatible with a future feline GLB. The feline asset, exact annotation persistence behavior, and detailed functional acceptance criteria remain open.
-
-## Recommended sequence (proposed)
-
-1. Confirm any remaining screen requirements and obtain a Figma prototype URL or screenshots if pixel-level visual comparison is required.
-2. Replace the temporary screen with the agreed Figma-inspired layout and fictional data.
-3. Add mock services behind the established data-access boundary.
-4. Add the canine viewer and validate model loading, camera interaction, surface picking, markers, and annotation presentation.
-5. Revisit backend schema, authentication, and PIMS integration only when those phases are authorized and requirements are available.
-
-The current temporary screen is not a production feature or a claim that the observed Figma sample data is an approved requirement.
+Next: review these flows with the team before choosing the next separately authorized patient-management or 3D milestone.

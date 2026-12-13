@@ -49,3 +49,7 @@ These are sampled values from the stylesheet, not a finalized token API. Preserv
 - Visible keyboard focus treatment is defined for buttons and form controls.
 
 The sample copy and records in these screens are illustrative. The export references an external Unsplash image and Google Fonts; neither is a locally supplied design asset. The exported application contains no 3D viewer styling.
+
+## Phase 5 application adaptations
+
+The app reuses the exported brand and inline icons, split sign-in illustration/photo treatment, sidebar, sticky header, practice and clinician identity, dashboard cards, schedule, spotlight, patient header, vitals and SOAP layout. The directory, native add dialog and species-neutral viewer placeholder extend the same styles; they are implementation decisions, not additional Figma screens. The unsupported messaging, recovery and notification actions are omitted. Google Fonts and the reference photo require network access for exact visual fidelity.

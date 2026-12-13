@@ -1,4 +1,4 @@
-# ARTEMIS Veterinary Visualization
+﻿# ARTEMIS Veterinary Visualization
 
 ARTEMIS is a Florida Gulf Coast University senior Software Engineering capstone developed with ARTEMIS Vet Technologies. It is planned as a browser-based veterinary patient-management application with an interactive 3D animal visualization experience to help veterinary professionals explain conditions to pet owners.
 
@@ -38,6 +38,8 @@ npm run build
 npm run preview
 ```
 
-## Current status
+## Try the Phase 5 demo
 
-The Vite/React foundation and temporary environment screen are in place. The screen does not implement patient workflows, mock services, or a 3D viewer yet. Vite serves files under `public/` at the site root and copies them into production builds. See [implementation status](./docs/IMPLEMENTATION_STATUS.md) for verified scope and remaining work.
+Open the local URL printed by Vite. Sign in with username **test** and password **test** (case-sensitive). Select a visit or open Patients to find a record, edit its SOAP note, or preview the 3D workspace.
+
+This mock login is for team testing only, not security for real patient information. Refresh keeps the login in the same browser tab, but resets fictional records and notes. Sign out from the sidebar. There is no backend or interactive model. See [implementation status](./docs/IMPLEMENTATION_STATUS.md) for the phase boundary.

@@ -1,18 +1,21 @@
-import { render, screen } from "@testing-library/react";
-import { describe, expect, it } from "vitest";
-import App from "./App.jsx";
-
-describe("ARTEMIS development screen", () => {
-  it("renders the application title and initialization status", () => {
-    render(<App />);
-
-    expect(
-      screen.getByRole("heading", {
-        name: "ARTEMIS Veterinary Visualization",
-      }),
-    ).toBeInTheDocument();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "Frontend environment initialized",
-    );
-  });
+﻿import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { afterEach, expect, it } from "vitest";
+import App from "./App";
+afterEach(() => { cleanup(); sessionStorage.clear(); history.replaceState(null,"","/"); });
+it("rejects invalid credentials, accepts test/test, survives remount and signs out", () => {
+  history.replaceState(null,"","/patients");
+  render(<App/>);
+  const enter = (label,value) => fireEvent.change(screen.getByLabelText(label),{target:{value}});
+  enter("Username","test"); enter("Password","bad");
+  fireEvent.click(screen.getByRole("button",{name:"Sign in"}));
+  expect(screen.getByRole("alert")).toBeInTheDocument();
+  enter("Password","test"); fireEvent.click(screen.getByRole("button",{name:"Sign in"}));
+  expect(location.pathname).toBe("/dashboard");
+  cleanup(); render(<App/>);
+  fireEvent.click(screen.getByRole("link",{name:"Patients",exact:true}));
+  enter("Search patients","Luna"); fireEvent.click(screen.getByRole("link",{name:"Luna Patel"}));
+  fireEvent.click(screen.getByRole("link",{name:"3D visualization"}));
+  expect(screen.getByText("Feline model deferred.")).toBeInTheDocument();
+  fireEvent.click(screen.getByRole("button",{name:"Sign out"}));
+  expect(screen.getByRole("heading",{name:"Sign in to ARTEMIS"})).toBeInTheDocument();
 });

@@ -54,3 +54,17 @@ Surface selection on the current asset does not identify an organ or anatomical 
 ## Deferred flow
 
 Production sign-in, data persistence through Supabase/PostgreSQL, owner accounts, and PIMS-connected workflows are later-phase concerns. The initial frontend should demonstrate flows using fictional data and mock services only.
+
+## Implemented Phase 5 routes
+
+| Route | Working flow |
+| --- | --- |
+| /sign-in | Enter test / test; submit by button or Enter. Incorrect values show an error. |
+| /dashboard | Pick a scheduled visit, open the spotlight record, or start the featured patient’s note. |
+| /patients | Search name, owner, breed or ID; filter by species; add a fictional patient in the dialog. |
+| /patients/:id | Switch between overview and clinical notes; open the editor or 3D workspace. |
+| /notes | Choose the patient whose note you want to edit. |
+| /patients/:id/note | Edit SOAP fields and vitals. Save a draft or complete all four sections before marking complete. |
+| /patients/:id/viewer | Review patient context and observations. Rendering and controls are deferred. |
+
+A signed-out visit to a clinical route returns to sign-in. Refresh restores the login but not clinical edits. Use the sidebar to sign out. No messages, registration or account recovery are implemented in this phase.

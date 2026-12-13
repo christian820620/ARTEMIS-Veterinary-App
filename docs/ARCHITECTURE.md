@@ -1,8 +1,10 @@
-# Frontend Architecture
+﻿# Frontend Architecture
 
 ## Status
 
-This is the proposed frontend architecture consistent with the PDD, the current folder structure, and the instruction to begin with fictional data and mock services. The current scaffold provides React rendering, React Router, global Tailwind/CSS, and test configuration. The feature, mock-service, and 3D viewer boundaries below are architectural direction; those features are not implemented yet.
+Phase 5 runs in the browser. React Router composes the application shell with screen components. The patient ID in the URL selects the record for the profile, SOAP editor and visualization workspace. Unknown IDs show a recovery link.
+
+The [mock patient service](../src/services/patients.js) holds the shared in-memory fixtures, additions and saved notes. Form state stays local until submitted. The [mock authentication service](../src/services/auth.js) checks exact demo credentials and stores only a session flag in sessionStorage. This is not an access-control boundary. When backend integration is authorized, replace the credential check, session lookup and sign-out with Supabase Auth calls; update the route guard for asynchronous session initialization and auth changes. Database authorization must be enforced separately, not by the route guard.
 
 ## Technology direction
 
