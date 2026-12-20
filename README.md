@@ -38,8 +38,8 @@ npm run build
 npm run preview
 ```
 
-## Try the Phase 5 demo
+## Try the Phase 7.1 demo
 
 Open the local URL printed by Vite. Sign in with username **test** and password **test** (case-sensitive). Select a visit or open Patients to find a record, edit its SOAP note, or preview the 3D workspace.
 
-This mock login is for team testing only, not security for real patient information. Refresh keeps the login in the same browser tab, but resets fictional records and notes. Sign out from the sidebar. There is no backend or interactive model. See [implementation status](./docs/IMPLEMENTATION_STATUS.md) for the phase boundary.
+This mock login is for team testing only, not security for real patient information. Refresh keeps the login in the same browser tab, but resets fictional records and notes. Sign out from the sidebar. The canine visualization loads the supplied German Shepherd GLB with orbit, zoom, pan, and camera reset controls. The feline model remains deferred. See [implementation status](./docs/IMPLEMENTATION_STATUS.md) for the phase boundary.

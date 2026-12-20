@@ -44,6 +44,16 @@ Keep the viewer reusable across animal species. A proposed viewer boundary accep
 
 The supplied German Shepherd asset is one mesh with no animation data or named anatomical submeshes. Surface selection can identify a hit on that mesh, but the current asset does not provide semantic organ or layer selection. Keep the selected surface, marker, or annotation concept separate from any unverified anatomical interpretation.
 
+### Phase 7.1 viewer modules
+
+The visualization workspace composes three focused modules:
+
+- `ModelRegistry.js` owns the species-to-asset mapping and availability state, so registering a future feline asset does not require changing the rendering component.
+- `AnimalModel.jsx` owns GLB loading and model-space fitting. It does not interpret anatomy.
+- `AnimalViewer.jsx` owns the canvas, camera, lighting, OrbitControls, loading/error states, and camera reset handle.
+
+`Workspace.jsx` remains responsible for patient-specific presentation and for deciding whether to show the viewer or the species-unavailable state. Viewer controls that are not implemented remain disabled. The model is presented as a representative canine model and not as an exact reconstruction of the selected patient's anatomy.
+
 ## Deferred integrations
 
 Do not connect frontend screens directly to Supabase. Backend schema, authentication and authorization, database policies, deployment configuration, and live PIMS connectivity belong to a later explicitly scoped phase. Supabase and PostgreSQL are selected technologies, not implemented services.

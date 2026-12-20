@@ -1,0 +1,74 @@
+import React, { forwardRef, Suspense, useImperativeHandle, useRef, useState } from "react";
+import { Canvas } from "@react-three/fiber";
+import { OrbitControls } from "@react-three/drei";
+import AnimalModel from "./AnimalModel";
+
+class ViewerErrorBoundary extends React.Component {
+  constructor(props) {
+    super(props);
+    this.state = { error: null };
+  }
+
+  static getDerivedStateFromError(error) {
+    return { error };
+  }
+
+  componentDidCatch(error) {
+    this.props.onError(error);
+  }
+
+  render() {
+    return this.state.error ? null : this.props.children;
+  }
+}
+
+const Scene = forwardRef(function Scene({ model, onReady }, ref) {
+  const controlsRef = useRef();
+  useImperativeHandle(ref, () => ({
+    reset: () => controlsRef.current?.reset(),
+  }), []);
+
+  return <>
+    <ambientLight intensity={1.8} />
+    <directionalLight position={[4, 6, 5]} intensity={2.4} castShadow shadow-mapSize={[2048, 2048]} />
+    <directionalLight position={[-4, 3, -2]} intensity={1.1} />
+    <hemisphereLight color="#eaf5f2" groundColor="#56706d" intensity={1.2} />
+    <AnimalModel model={model} onReady={onReady} />
+    <OrbitControls ref={controlsRef} makeDefault enablePan enableZoom enableRotate minDistance={3.2} maxDistance={10} target={[0, 0, 0]} />
+  </>;
+});
+
+const AnimalViewer = forwardRef(function AnimalViewer({ model }, ref) {
+  const controlsRef = useRef();
+  const [loaded, setLoaded] = useState(false);
+  const [error, setError] = useState(null);
+  const [webglAvailable, setWebglAvailable] = useState(true);
+  useImperativeHandle(ref, () => ({
+    reset: () => controlsRef.current?.reset(),
+  }), []);
+
+  function handleCanvasCreated({ gl }) {
+    if (!gl) setWebglAvailable(false);
+  }
+
+  if (!webglAvailable || error) {
+    return <div className="viewer-state viewer-error" role="alert">
+      <strong>3D viewer unavailable</strong>
+      <span>{error ? "The representative model could not be loaded." : "WebGL is not available in this browser."}</span>
+    </div>;
+  }
+
+  return <div className="animal-viewer" aria-label="Interactive 3D animal viewer">
+    {!loaded && <div className="viewer-state viewer-loading" role="status">Loading representative model…</div>}
+    <ViewerErrorBoundary onError={setError}>
+      <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0.7, 5.4], fov: 35, near: 0.1, far: 100 }} onCreated={handleCanvasCreated}>
+        <color attach="background" args={["#edf5f2"]} />
+        <Suspense fallback={null}>
+          <Scene ref={controlsRef} model={model} onReady={() => setLoaded(true)} />
+        </Suspense>
+      </Canvas>
+    </ViewerErrorBoundary>
+  </div>;
+});
+
+export default AnimalViewer;

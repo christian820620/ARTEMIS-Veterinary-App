@@ -321,6 +321,17 @@ dialog h2,.render-area h2 {font-weight:700;font-size:20px}
 .record-entry {padding:16px 0;border-bottom:1px solid #e4e9e6}
 .record-entry p,.compact-card>p,.render-area p {color:#607075;font-size:14px;white-space:pre-wrap}
 .render-area {min-height:280px;display:grid;align-content:center;justify-items:center;gap:12px;padding:22px;text-align:center;color:#176e67;background-color:#eff5f2;background-image:radial-gradient(#bfcec9 1px,transparent 1px);background-size:18px 18px;border-radius:10px}
+.animal-viewer {position:relative;height:min(58vh,520px);min-height:330px;margin-top:16px;overflow:hidden;border-radius:10px;background:#edf5f2}
+.animal-viewer canvas {display:block;width:100%;height:100%;touch-action:none}
+.viewer-state {position:absolute;inset:0;z-index:1;display:grid;place-content:center;justify-items:center;gap:8px;padding:20px;text-align:center;color:#176e67;background:#edf5f2}
+.viewer-state span {max-width:300px;color:#607075;font-size:12px}
+.viewer-error {color:#a13d32}
+.viewer-error span {color:#7d6662}
+.viewer-disclaimer {margin:10px 2px 0;color:#78888b;font-size:11px;line-height:1.5}
+.viewer-unavailable {min-height:330px;margin-top:16px}
+.compact-card fieldset {border:0;padding:0;margin:0}
+.compact-card fieldset button {display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 0}
+.compact-card fieldset button:disabled {cursor:not-allowed;opacity:.55}
 fieldset:disabled button {cursor:not-allowed;opacity:.65;margin:4px}
 [role=alert] {color:#a13d32;margin-bottom:12px}
 .note-patient a {margin-left:auto;font-size:12px}

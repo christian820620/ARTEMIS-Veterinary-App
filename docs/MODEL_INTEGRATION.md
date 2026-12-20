@@ -17,6 +17,19 @@
 
 Use the GLB's embedded material texture unless a deliberate asset comparison establishes that the separate JPEG is intended for another purpose. Do not assume the two files are interchangeable.
 
+## Phase 7.1 implementation
+
+The basic viewer is integrated into the existing patient workspace at `/patients/:id/viewer`.
+
+- `src/features/visualization/ModelRegistry.js` maps supported species to available model assets. Canine resolves to the supplied German Shepherd GLB; feline intentionally resolves to an unavailable entry.
+- `src/features/visualization/AnimalModel.jsx` loads the GLB with Drei's `useGLTF`, traverses the mesh to enable shadows, computes a bounding box, centers the scene, and scales its largest dimension to a consistent viewer size.
+- `src/features/visualization/AnimalViewer.jsx` owns the React Three Fiber canvas, lighting, OrbitControls, loading overlay, and model-load/WebGL error boundary.
+- `src/pages/Workspace.jsx` preserves the selected patient context, renders the representative-model disclaimer, exposes camera reset, and leaves annotation/highlighting disabled.
+
+The actual asset path is `/models/canine/low-poly-german-shepherd-dog-3d-model-free/source/German%20shepherd_glb.glb`. Its embedded base-color material is used; the separate JPEG is not loaded.
+
+The browser-verified controls are mouse drag rotation, scroll-wheel zoom, right-button pan, and reset to the initial fitted camera. The canvas has a responsive bounded height and does not introduce page-level horizontal overflow.
+
 ## Initial viewer direction
 
 The current viewer should provide camera controls, surface selection, visual markers, and annotations. A raycast can identify a hit on the supplied mesh, but its single mesh/primitive does not expose semantic body-part identities. A selected point must not be presented as an independently selectable organ or anatomical layer.
