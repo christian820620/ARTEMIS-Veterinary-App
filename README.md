@@ -38,8 +38,8 @@ npm run build
 npm run preview
 ```
 
-## Try the Phase 7.2 demo
+## Try the Phase 7.6 demo
 
-Open the local URL printed by Vite. Sign in with username **test** and password **test** (case-sensitive). Select a visit or open Patients to find a record, edit its SOAP note, or preview the 3D workspace.
+Sign in with **test / test**, open Patients → Cooper Williams → 3D visualization. Choose **Select surface**, click the animal, optionally highlight the area, then **Add finding**. Save a fictional title and description. Check **Present** for the saved findings to show, then enter presentation mode. See [user flows](./docs/USER_FLOWS.md).
 
-This mock login is for team testing only, not security for real patient information. Refresh keeps the login in the same browser tab, but resets fictional records and notes. Sign out from the sidebar. The canine visualization loads the supplied German Shepherd GLB with orbit, zoom, pan, and camera reset controls. Use **Select surface** to raycast a single model-surface location; a marker follows that local coordinate while the camera moves. Dragging while selection mode is active does not replace the marker. The feline model remains deferred. See [implementation status](./docs/IMPLEMENTATION_STATUS.md) for the phase boundary.
+Use fictional information only. Saved findings for built-in canine records remain in this browser’s localStorage after refresh and sign-out. Delete demo findings when finished, especially on shared devices. Login is a tab-session flag, not security. Added patients and SOAP edits still reset; temporary patients support preview only. No backend or feline asset is connected.

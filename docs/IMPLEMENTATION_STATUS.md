@@ -1,6 +1,6 @@
 ﻿# Implementation status
 
-Phase 7.2 delivers the local frontend demonstration through interactive surface selection. Sign in with **test / test**. Use fictional information only.
+Phase 7.6 local demonstration · **test / test** · fictional information only. These interaction choices implement the current project request, not additional sponsor requirements.
 
 | Area | Implemented | Boundary |
 | --- | --- | --- |
@@ -9,11 +9,11 @@ Phase 7.2 delivers the local frontend demonstration through interactive surface 
 | Directory | Search, species filter, add-patient dialog and record navigation | Added records are in memory |
 | Patient record | Owner and care details, history, diagnosis, treatment, clinical notes and viewer link | Unrecorded data is labeled rather than inferred |
 | Clinical notes | One editable SOAP note per patient, vitals, save draft and complete | No versioning, signing or durable storage |
-| Visualization | Patient-specific workspace, supplied canine GLB renderer, loading/error states, OrbitControls rotation/zoom/pan and camera reset | Representative single-mesh model only; medical annotations, permanent surface highlighting and feline model remain deferred |
-| Surface selection | Optional selection mode, single replaceable surface hit, clear action, local-coordinate marker, drag filtering, patient/model reset | One active selection only; selection is in-memory and has no anatomical meaning or persistence |
+| 7.3 Surface highlighting | Raycast, optional radius/color/opacity overlay, camera controls and clear | Exterior geometry, not segmented anatomy |
+| 7.4 Findings | Numbered markers, clinical editor, selection, visibility, confirmed deletion | One working draft, multiple saved findings |
+| 7.5 Patient record | Browser storage, profile and SOAP summaries | Stable fixtures only; no visit IDs or server |
+| 7.6 Presentation | Explicit approvals, read-only explanations, navigation, optional fullscreen | Local UI, not authorization or an owner portal |
 
-Refresh retains the demo login but resets records and notes. Sign-out clears both. The original Figma source and model package are unchanged; no feline asset was added. Supabase, PostgreSQL and live PIMS integration remain deferred.
+Verification: lint, Vitest and production build passed. Tests cover login, feline fallback, click tolerance, transformed points and normals, finding CRUD and isolation, malformed data and presentation restrictions. WebGL browser checks covered two colored regions, slider changes and removal, marker selection, editing, visibility, confirmed deletion, reload, navigation, sign-out and return, another canine and the feline fallback. Presentation checks included approval filtering, missing explanation fallback, previous/next, fullscreen, camera controls and restoring a clinical draft and camera. At 1024 CSS pixels the controls and canvas fit side by side.
 
-Verification: `npm run lint`, `npm run test`, and `npm run build` pass. Phase 7.2 adds automated coverage for click-versus-drag filtering and world-to-model-local coordinate conversion. Browser verification covered test/test login, patient directory navigation, a canine profile, the live `/patients/P-10482/viewer` route, successful GLB loading into a WebGL canvas, surface selection, marker replacement, camera movement with marker retention, camera reset with selection retention, clear, mode exit, patient switching, and the feline unavailable state. No viewer runtime errors were observed; the browser emitted only Three.js deprecation warnings. The comparison is against exported components and CSS, not a hosted prototype or screenshot baseline.
-
-Known limitations: the supplied model is a representative German Shepherd exterior mesh with no animation or named anatomical submeshes. Selection identifies a mesh surface point, not an organ or anatomical layer; there is no saved history, refresh persistence, annotation form, permanent highlighting, disease visualization, or feline asset. The viewer uses mock patient data and demonstration authentication. Next: review the selection workflow with the team and separately authorize medical annotation/highlighting design.
+Three.js deprecation and Vite bundle-size warnings remain. No large-record or device performance benchmark was run. Production security, persistent patient/visit management, PIMS, feline geometry and anatomy-specific visualization are deferred.

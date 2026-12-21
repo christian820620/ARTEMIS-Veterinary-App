@@ -1,11 +1,14 @@
 import { useEffect, useMemo, useRef } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import AnnotationMarker from "./AnnotationMarker";
+import SurfaceHighlight from "./SurfaceHighlight";
 import SurfaceMarker from "./SurfaceMarker";
-import { createSurfaceSelection, isIntentionalClick } from "./selection";
+import { createSurfaceSelection } from "./selection";
 
-export default function AnimalModel({ model, patientId, selectionMode, selection, onSelect, onReady }) {
-  const { scene } = useGLTF(model.path);
+export default function AnimalModel({ model, patientId, selectionMode, selection, findings = [], active, onFocus, onSelect, onReady, gesture }) {
+  const { scene: source } = useGLTF(model.path);
+  const scene = useMemo(() => source.clone(), [source]);
   const modelGroupRef = useRef();
   const pointerStartRef = useRef(null);
   const transform = useMemo(() => {
@@ -15,15 +18,18 @@ export default function AnimalModel({ model, patientId, selectionMode, selection
     const center = bounds.getCenter(new THREE.Vector3());
     const scale = 3.2 / Math.max(size.x, size.y, size.z);
 
+    const meshes = new Map();
     scene.traverse((object) => {
       if (object.isMesh) {
+        if (!object.name) object.name = `mesh-${meshes.size}`;
+        meshes.set(object.name, { geometry: object.geometry, matrixWorld: object.matrixWorld.clone() });
         object.castShadow = true;
         object.receiveShadow = true;
       }
     });
 
     return {
-      scale,
+      meshes, scale,
       position: [-center.x * scale, -center.y * scale, -center.z * scale],
     };
   }, [scene]);
@@ -33,17 +39,16 @@ export default function AnimalModel({ model, patientId, selectionMode, selection
   }, [onReady]);
 
   function handlePointerDown(event) {
-    if (!selectionMode) return;
+    if (!selectionMode || event.button !== 0 || !event.isPrimary) return;
     event.stopPropagation();
-    pointerStartRef.current = { x: event.nativeEvent.clientX, y: event.nativeEvent.clientY };
+    pointerStartRef.current = gesture.current;
   }
 
   function handlePointerUp(event) {
-    if (!selectionMode || !pointerStartRef.current) return;
-    const end = { x: event.nativeEvent.clientX, y: event.nativeEvent.clientY };
+    if (!selectionMode || event.button !== 0 || !event.isPrimary || !pointerStartRef.current) return;
     const start = pointerStartRef.current;
     pointerStartRef.current = null;
-    if (!isIntentionalClick(start, end)) return;
+    if (start !== gesture.current) return;
     event.stopPropagation();
     onSelect(createSurfaceSelection({
       model,
@@ -54,7 +59,12 @@ export default function AnimalModel({ model, patientId, selectionMode, selection
   }
 
   return <group ref={modelGroupRef} scale={transform.scale} position={transform.position}>
-    <primitive object={scene} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} />
+    <primitive object={scene} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp}
+      onClick={event => event.stopPropagation()} />
+    {findings.map(item => item.highlight && <SurfaceHighlight key={item.id}
+      mesh={transform.meshes.get(item.meshId)} point={item} order={item.number} />)}
+    {findings.map(item => <AnnotationMarker key={item.id} item={item} active={active === item.id} onFocus={onFocus} />)}
+    {selection?.highlight && <SurfaceHighlight mesh={transform.meshes.get(selection.meshId)} point={selection} order={999} />}
     {selection && <SurfaceMarker position={selection.position} normal={selection.normal} />}
   </group>;
 }

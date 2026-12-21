@@ -38,19 +38,12 @@ The stored selection is serializable and contains the model ID, patient ID, mesh
 
 Selection is intentionally limited to one active surface location. A new intentional click replaces it; Clear selection removes it; exiting selection mode does not remove it; changing patient/model clears it; camera reset does not remove it. This model-local representation is the foundation for later annotations or highlighting without claiming that the single mesh exposes organs or anatomical layers.
 
-## Initial viewer direction
+## Phases 7.3–7.6 · overlays and numbered markers
 
-The current viewer should provide camera controls, surface selection, visual markers, and annotations. A raycast can identify a hit on the supplied mesh, but its single mesh/primitive does not expose semantic body-part identities. A selected point must not be presented as an independently selectable organ or anatomical layer.
+The intersection is local to the parent fitting group, before centering and scaling. Normals use inverse-transpose transforms, including nonuniform mesh scales. The gesture must stay within six CSS pixels throughout. Saved points use the registered mesh name, not a runtime UUID. Register and validate each future asset’s mesh names, units and orientation before use.
 
-As an implementation proposal, represent a selection using model-space hit information and keep annotation display separate from camera controls. If later persistence is required, define a stable model/version and coordinate strategy before treating saved points as portable. Annotation format and persistence are not specified by the PDD.
+SurfaceHighlight shares the source triangles and uses a separate transparent shader material per region. A snapshot of the mesh-to-asset matrix and its normal matrix put vertex positions and normals in the same coordinates as the hit. Fragment distance softens the rim; normal alignment and displacement along the hit normal reduce spill. Radius is in asset units (the current model spans one unit), not clinical measurements. Nearby similarly oriented surfaces can still receive color. This is not segmentation.
 
-## Species extensibility
+This avoids patching cached PBR materials or projecting a flat decal over curved geometry. Depth testing and a small polygon offset keep tint on visible surfaces. Later overlays blend over earlier ones in list order. Sliders update uniforms; no texture painting or geometry cloning is required. Each region adds a mesh draw and each marker a sprite, so profile large counts before scaling up. Number textures are disposed on replacement/unmount. The supplied static geometry has no animated deformation support.
 
-Keep model selection species-neutral so a future feline GLB can use the same viewer boundary and interaction model. Resolve the species to an available model asset outside the rendering logic. Do not create a placeholder cat model or assume the canine mesh/material structure will match a future feline asset.
-
-## Limitations and validation
-
-- The current asset cannot support independently selectable organs or anatomical layers without a different or augmented model.
-- The model has no animation data; do not design interactions that depend on animation.
-- Confirm scale, orientation, origin, visible surface selection, marker alignment, and rendering performance in the viewer when implementation is authorized. Phase 7.2 verifies the supplied canine asset and does not validate a future feline geometry.
-- The asset is nested under a descriptive directory and has a filename containing a space. Vite serves it at `/models/canine/low-poly-german-shepherd-dog-3d-model-free/source/German%20shepherd_glb.glb` and copies it into production builds. The viewer loads it through the model registry.
+Temporary points use an accent sphere; saved markers are depth-tested numbered sprites. The selected marker enlarges and changes color. Presentation numbers only approved records. Feline rendering remains unavailable.

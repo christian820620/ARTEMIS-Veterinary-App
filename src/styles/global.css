@@ -333,6 +333,48 @@ dialog h2,.render-area h2 {font-weight:700;font-size:20px}
 .compact-card fieldset button {display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 0}
 .compact-card fieldset button.active {color:#176e67;background:#e3f3ef;border-color:#70b5aa}
 .selection-instruction {color:#176e67;font-size:12px;line-height:1.45;margin:10px 0 2px}
+.visual-grid {grid-template-columns:minmax(0,1fr) clamp(265px,24vw,340px)}
+.visual-grid > *, .visual-grid fieldset, .visual-grid label, .visual-grid select {min-width:0;overflow-wrap:anywhere}
+.visual-grid select,.visual-grid input,.visual-grid textarea {width:100%;accent-color:#176e67}
+.visual-grid form :is(input,textarea) {padding:9px;border:1px solid #cedbd6;border-radius:7px}
+.visual-grid textarea {min-height:72px;resize:vertical}
+.visual-grid h3,.findings h3 {font-size:14px;font-weight:700;margin:18px 0 8px}
+.highlight,.findings article {background:#f5f9f7;padding:10px 12px;border-radius:10px;margin-top:10px}
+.highlight input[type=color] {height:32px;cursor:pointer}
+.findings article {display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;border:1px solid transparent}
+.findings .chosen {border-color:#34877e;background:#e6f5f1}
+.findings button {color:#176e67;font-weight:700;padding:7px}
+.findings button:first-child {flex:1;min-width:90px;text-align:left}
+.findings p {flex-basis:100%;color:#52656a;white-space:pre-wrap;overflow-wrap:anywhere}
+.findings button:disabled {opacity:.45}
+.visual-grid .patient-section {container-type:inline-size}
+.visual-grid .animal-viewer {height:min(58vh,520px,100cqw);min-height:0}
+.visual-grid .compact-card {position:sticky;top:80px;max-height:calc(100dvh - 96px);overflow:auto}
+@media(max-width:949px){
+  .visual-grid{grid-template-columns:minmax(0,1fr)}
+  .visual-grid .compact-card {position:static;max-height:none}
+  .visual-grid .patient-section {display:contents}
+  .visual-grid .animal-viewer {height:min(44vh,100%);min-height:280px;margin:0}
+  .visual-grid .findings,.visual-grid .record-entry {order:2}
+}
+.visual-grid .card-heading,.presentation header,.presentation footer {display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+.visual-grid .primary-button:disabled,.presentation button:disabled {opacity:.5;cursor:not-allowed}
+.findings article label {flex-basis:100%;color:#176e67;cursor:pointer}
+.findings article input {width:auto;margin-right:8px}
+.findings {overflow-wrap:anywhere}
+.findings a {margin-top:12px}
+.app-shell:has(.presentation) :is(.sidebar,.topbar,.menu-backdrop) {display:none}
+body:has(.presentation) {overflow:hidden}
+.presentation {position:fixed;inset:0;background:white;display:grid;grid-template-rows:auto minmax(0,1fr) auto;z-index:50}
+.presentation header,.presentation footer {padding:12px 18px;justify-content:center}
+.presentation h2 {font-size:16px;font-weight:700;color:#176e67}
+.presentation header h2 {margin-right:auto}
+.presentation .animal-viewer {height:100%;min-height:0;margin:0}
+.presentation footer div {flex:1;text-align:center;overflow-wrap:anywhere;max-height:24vh;overflow:auto}
+@media(min-width:761px) and (max-width:949px){
+  .visual-grid fieldset {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .visual-grid fieldset > :is(form,.highlight,h3,p) {grid-column:1/-1}
+}
 .compact-card fieldset button:disabled {cursor:not-allowed;opacity:.55}
 fieldset:disabled button {cursor:not-allowed;opacity:.65;margin:4px}
 [role=alert] {color:#a13d32;margin-bottom:12px}

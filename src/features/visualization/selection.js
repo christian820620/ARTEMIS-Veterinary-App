@@ -17,13 +17,13 @@ export function worldPointToModelLocal(worldPoint, modelGroup) {
 
 export function worldNormalToModelLocal(worldNormal, modelGroup) {
   const inverse = new THREE.Matrix4().copy(modelGroup.matrixWorld).invert();
-  return worldNormal.clone().transformDirection(inverse).normalize();
+  return worldNormal.clone().applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(inverse));
 }
 
 export function createSurfaceSelection({ model, patientId, intersection, modelGroup }) {
   const mesh = intersection.object;
   const worldNormal = intersection.face?.normal
-    ? intersection.face.normal.clone().transformDirection(mesh.matrixWorld).normalize()
+    ? intersection.face.normal.clone().applyNormalMatrix(new THREE.Matrix3().getNormalMatrix(mesh.matrixWorld))
     : null;
   const localPoint = worldPointToModelLocal(intersection.point, modelGroup);
   const localNormal = worldNormal ? worldNormalToModelLocal(worldNormal, modelGroup) : null;

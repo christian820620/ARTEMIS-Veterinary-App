@@ -2,7 +2,7 @@
 
 ## Status
 
-Phase 5 runs in the browser. React Router composes the application shell with screen components. The patient ID in the URL selects the record for the profile, SOAP editor and visualization workspace. Unknown IDs show a recovery link.
+The frontend runs in the browser. React Router composes the application shell with screen components. The patient ID in the URL selects the record for the profile, SOAP editor and visualization workspace. Unknown IDs show a recovery link.
 
 The [mock patient service](../src/services/patients.js) holds the shared in-memory fixtures, additions and saved notes. Form state stays local until submitted. The [mock authentication service](../src/services/auth.js) checks exact demo credentials and stores only a session flag in sessionStorage. This is not an access-control boundary. When backend integration is authorized, replace the credential check, session lookup and sign-out with Supabase Auth calls; update the route guard for asynchronous session initialization and auth changes. Database authorization must be enforced separately, not by the route guard.
 
@@ -44,21 +44,15 @@ Keep the viewer reusable across animal species. A proposed viewer boundary accep
 
 The supplied German Shepherd asset is one mesh with no animation data or named anatomical submeshes. Surface selection can identify a hit on that mesh, but the current asset does not provide semantic organ or layer selection. Keep the selected surface, marker, or annotation concept separate from any unverified anatomical interpretation.
 
-### Phase 7.2 viewer modules
+### Clinical visualization through Phase 7.6
 
-The visualization workspace composes three focused modules:
+The registry supplies the asset path, model ID and mesh names. Workspace keys clinical state by patient and model. Temporary hits, working copies, hidden IDs, active marker and explicit presentation approvals are separate from saved service records. Cancel discards edits; clear affects only temporary selection. A successful edit revokes that finding’s approval.
 
-- `ModelRegistry.js` owns the species-to-asset mapping and availability state, so registering a future feline asset does not require changing the rendering component.
-- `AnimalModel.jsx` owns GLB loading and model-space fitting. It does not interpret anatomy.
-- `AnimalViewer.jsx` owns the canvas, camera, lighting, OrbitControls, loading/error states, and camera reset handle.
-- `selection.js` contains serializable selection conversion and click-versus-drag filtering. It converts the Three.js world intersection point and face normal through the fitted model group into model-local arrays.
-- `SurfaceMarker.jsx` renders one small, depth-tested marker in the fitted model group. It disables raycasting on the marker so it cannot interfere with later animal-surface hits.
+AnimalViewer manages camera, gesture tracking and WebGL. AnimalModel clones the scene hierarchy, fits it and converts real ray hits with selection.js. SurfaceMarker, SurfaceHighlight and AnnotationMarker handle drawing; HighlightControls and FindingsPanel handle clinical inputs. See [model integration](./MODEL_INTEGRATION.md).
 
-`Workspace.jsx` remains responsible for patient-specific presentation, selection-mode state, selection clearing on patient/model changes, and deciding whether to show the viewer or the species-unavailable state. Viewer controls that are not implemented remain disabled. The model is presented as a representative canine model and not as an exact reconstruction of the selected patient's anatomy.
+Presentation receives only approved saved IDs, marker numbers, mesh IDs, local coordinates, normals, highlight settings and owner text. It uses the same viewer without selection or mutation callbacks. The clinical shell is hidden, clinical controls unmounted and draft state retained. Camera position and orbit target are restored on return. This is a display boundary only.
 
-#### Surface selection data flow
-
-When selection mode is active, `AnimalModel` records pointer-down coordinates and accepts a pointer-up only when movement is within the click threshold. The React Three Fiber event supplies the intersected mesh, world-space point, face normal, and face index. The point is converted with `modelGroup.worldToLocal`; the normal is transformed through the mesh world matrix and then into the model group's local space. `Workspace` stores only `{ modelId, patientId, meshId, position, normal, faceIndex }`, all plain serializable values. The marker is rendered under the same fitted group, offset slightly along the local normal, so it remains attached through camera movement, model centering/scaling, and browser resizing.
+The annotations service validates and writes synchronously before UI success. Errors preserve the draft. FindingSummary reads the same service in the patient profile and SOAP editor. No Three.js objects are persisted.
 
 ## Deferred integrations
 

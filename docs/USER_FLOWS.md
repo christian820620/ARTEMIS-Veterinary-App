@@ -40,22 +40,21 @@ Search, filters, attachments, and several controls are visual affordances in the
 
 The PDD describes a veterinary professional showing a dog or cat model to an owner, moving around the model, zooming into an area, and using a marker or highlight to explain a condition. This is the documented goal; detailed step-by-step behavior and annotation rules are not specified.
 
-## Proposed initial viewer flow
+## Implemented prototype flow (current instructions, not additional PDD requirements)
 
-1. Open a patient in the frontend and enter the visualization feature.
-2. Display the model appropriate to the patient species when an asset is available. The current German Shepherd model is available; the feline model is deferred.
-3. Use camera controls to rotate/orbit and zoom the model.
-4. Select a surface point on the available mesh.
-5. Place a visual marker and enter an annotation for the area being discussed.
-6. Review or dismiss the selection and annotation within the current mock-data experience.
-
-Surface selection on the current asset does not identify an organ or anatomical layer. Whether annotations are saved, edited, or associated with a clinical record is not defined; do not imply persistence until those behaviors are approved.
+1. Sign in at /sign-in with test/test. Open /dashboard or /patients and select a canine profile. /notes opens the note directory.
+2. From /patients/:id open 3D visualization (/patients/:id/viewer). Drag to rotate, scroll to zoom, right-drag to pan or reset. Feline records show an unavailable state.
+3. Select surface and click a point. Optionally choose Highlight surface, adjust radius, color and opacity, or remove the tint. Clear selection leaves saved findings intact.
+4. Add finding, enter a title and clinical description, optionally enter severity and an owner explanation, then save or cancel. Repeat to add more. Select a number or list entry, edit, hide/show or confirm deletion.
+5. Review patient-level findings in the profile or /patients/:id/note. SOAP drafts and completed notes remain in memory; the four SOAP sections are required for completion. Save edits before navigating away.
+6. Check Present individually. This approval is independent of clinical visibility. Review the displayed owner text; blank text permits the marker and optional highlight only. Enter Presentation Mode, navigate with markers or Previous/Next, optionally use fullscreen, and exit to resume editing. Only saved versions are presented.
+7. Sign-out clears temporary records and notes, not saved browser findings. No owner account or live clinical connection exists.
 
 ## Deferred flow
 
 Production sign-in, data persistence through Supabase/PostgreSQL, owner accounts, and PIMS-connected workflows are later-phase concerns. The initial frontend should demonstrate flows using fictional data and mock services only.
 
-## Implemented Phase 5 routes
+## Implemented application routes
 
 | Route | Working flow |
 | --- | --- |
@@ -65,6 +64,6 @@ Production sign-in, data persistence through Supabase/PostgreSQL, owner accounts
 | /patients/:id | Switch between overview and clinical notes; open the editor or 3D workspace. |
 | /notes | Choose the patient whose note you want to edit. |
 | /patients/:id/note | Edit SOAP fields and vitals. Save a draft or complete all four sections before marking complete. |
-| /patients/:id/viewer | Review patient context and observations. Rendering and controls are deferred. |
+| /patients/:id/viewer | Select, highlight, save and present findings on available models. |
 
-A signed-out visit to a clinical route returns to sign-in. Refresh restores the login but not clinical edits. Use the sidebar to sign out. No messages, registration or account recovery are implemented in this phase.
+A signed-out visit to a clinical route returns to sign-in. Refresh restores the login and saved findings but not SOAP edits. Use the sidebar to sign out. No messages, registration or account recovery are implemented in this phase.

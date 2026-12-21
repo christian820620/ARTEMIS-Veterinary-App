@@ -1,4 +1,11 @@
 # Backend Integration Plan
+## Implemented mock findings boundary
+
+[src/services/annotations.js](../src/services/annotations.js) provides list, lookup, create, update and delete operations. The versioned localStorage key combines patient and model IDs. Each JSON row contains a UUID, patientId, modelId, asset path, meshId, position, normal, faceIndex, title, description, owner explanation (owner), severity, optional highlight (radius, color, opacity) and ISO createdAt/updatedAt. Invalid collections, incompatible asset paths, duplicate IDs and storage failures surface errors instead of silently replacing data.
+
+Only built-in demo patients have stable identities. New patients are preview-only; SOAP notes and visits have no durable identifiers. Findings are patient-level context, not proof of documentation at a particular visit. Refresh and sign-out retain browser findings, not drafts or approvals. Browser data is unencrypted, origin-specific and shared across demo sessions. Never use real data.
+
+Future Supabase work needs authenticated practice-scoped access policies, durable patient/record foreign keys, versioned asset identity and migration rules, validated writes, conflict handling, audit history and explicit owner-facing permissions. Replace synchronous storage with asynchronous service calls and pending/error states. No backend is connected.
 
 ## Selected technologies and current phase
 

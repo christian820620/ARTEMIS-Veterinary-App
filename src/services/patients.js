@@ -7,14 +7,14 @@
 function initialPatients() {
   return examples.map(([name, owner, species, breed, age, reason, time, period, status, history, diagnosis, treatment], i) => ({
     vitals: i === 0 ? {Weight:"31.4 kg", Temperature:"38.4 °C", "Heart rate":"88 bpm", "Respiratory rate":"24 rpm"} : {},
-    id: "P-" + (10482+i), name, owner, species, breed, age, reason, time, period, status, history, diagnosis, treatment
+    stable: true, id: "P-" + (10482+i), name, owner, species, breed, age, reason, time, period, status, history, diagnosis, treatment
   }));
 }
 let records = initialPatients();
 export function listPatients() { return records; }
 export function getPatient(id) { return records.find(p => p.id === id); }
 export function addPatient(fields) {
-  const patient = { ...fields, id: "P-" + crypto.randomUUID(), reason: "Initial visit" };
+  const patient = { ...fields, stable: false, id: "P-" + crypto.randomUUID(), reason: "Initial visit" };
   records = [...records, patient];
   return patient;
 }
