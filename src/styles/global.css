@@ -331,6 +331,8 @@ dialog h2,.render-area h2 {font-weight:700;font-size:20px}
 .viewer-unavailable {min-height:330px;margin-top:16px}
 .compact-card fieldset {border:0;padding:0;margin:0}
 .compact-card fieldset button {display:flex;align-items:center;justify-content:center;width:100%;margin:8px 0 0}
+.compact-card fieldset button.active {color:#176e67;background:#e3f3ef;border-color:#70b5aa}
+.selection-instruction {color:#176e67;font-size:12px;line-height:1.45;margin:10px 0 2px}
 .compact-card fieldset button:disabled {cursor:not-allowed;opacity:.55}
 fieldset:disabled button {cursor:not-allowed;opacity:.65;margin:4px}
 [role=alert] {color:#a13d32;margin-bottom:12px}

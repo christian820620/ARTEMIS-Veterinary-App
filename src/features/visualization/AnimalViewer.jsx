@@ -22,7 +22,7 @@ class ViewerErrorBoundary extends React.Component {
   }
 }
 
-const Scene = forwardRef(function Scene({ model, onReady }, ref) {
+const Scene = forwardRef(function Scene({ model, patientId, selectionMode, selection, onSelect, onReady }, ref) {
   const controlsRef = useRef();
   useImperativeHandle(ref, () => ({
     reset: () => controlsRef.current?.reset(),
@@ -33,12 +33,19 @@ const Scene = forwardRef(function Scene({ model, onReady }, ref) {
     <directionalLight position={[4, 6, 5]} intensity={2.4} castShadow shadow-mapSize={[2048, 2048]} />
     <directionalLight position={[-4, 3, -2]} intensity={1.1} />
     <hemisphereLight color="#eaf5f2" groundColor="#56706d" intensity={1.2} />
-    <AnimalModel model={model} onReady={onReady} />
+    <AnimalModel
+      model={model}
+      patientId={patientId}
+      selectionMode={selectionMode}
+      selection={selection}
+      onSelect={onSelect}
+      onReady={onReady}
+    />
     <OrbitControls ref={controlsRef} makeDefault enablePan enableZoom enableRotate minDistance={3.2} maxDistance={10} target={[0, 0, 0]} />
   </>;
 });
 
-const AnimalViewer = forwardRef(function AnimalViewer({ model }, ref) {
+const AnimalViewer = forwardRef(function AnimalViewer({ model, patientId, selectionMode, selection, onSelect }, ref) {
   const controlsRef = useRef();
   const [loaded, setLoaded] = useState(false);
   const [error, setError] = useState(null);
@@ -64,7 +71,15 @@ const AnimalViewer = forwardRef(function AnimalViewer({ model }, ref) {
       <Canvas shadows dpr={[1, 2]} camera={{ position: [0, 0.7, 5.4], fov: 35, near: 0.1, far: 100 }} onCreated={handleCanvasCreated}>
         <color attach="background" args={["#edf5f2"]} />
         <Suspense fallback={null}>
-          <Scene ref={controlsRef} model={model} onReady={() => setLoaded(true)} />
+        <Scene
+          ref={controlsRef}
+          model={model}
+          patientId={patientId}
+          selectionMode={selectionMode}
+          selection={selection}
+          onSelect={onSelect}
+          onReady={() => setLoaded(true)}
+        />
         </Suspense>
       </Canvas>
     </ViewerErrorBoundary>

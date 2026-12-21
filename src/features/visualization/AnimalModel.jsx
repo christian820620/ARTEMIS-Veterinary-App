@@ -1,9 +1,13 @@
-import { useEffect, useMemo } from "react";
+import { useEffect, useMemo, useRef } from "react";
 import { useGLTF } from "@react-three/drei";
 import * as THREE from "three";
+import SurfaceMarker from "./SurfaceMarker";
+import { createSurfaceSelection, isIntentionalClick } from "./selection";
 
-export default function AnimalModel({ model, onReady }) {
+export default function AnimalModel({ model, patientId, selectionMode, selection, onSelect, onReady }) {
   const { scene } = useGLTF(model.path);
+  const modelGroupRef = useRef();
+  const pointerStartRef = useRef(null);
   const transform = useMemo(() => {
     scene.updateMatrixWorld(true);
     const bounds = new THREE.Box3().setFromObject(scene);
@@ -28,8 +32,30 @@ export default function AnimalModel({ model, onReady }) {
     onReady();
   }, [onReady]);
 
-  return <group scale={transform.scale} position={transform.position}>
-    <primitive object={scene} />
+  function handlePointerDown(event) {
+    if (!selectionMode) return;
+    event.stopPropagation();
+    pointerStartRef.current = { x: event.nativeEvent.clientX, y: event.nativeEvent.clientY };
+  }
+
+  function handlePointerUp(event) {
+    if (!selectionMode || !pointerStartRef.current) return;
+    const end = { x: event.nativeEvent.clientX, y: event.nativeEvent.clientY };
+    const start = pointerStartRef.current;
+    pointerStartRef.current = null;
+    if (!isIntentionalClick(start, end)) return;
+    event.stopPropagation();
+    onSelect(createSurfaceSelection({
+      model,
+      patientId,
+      intersection: event,
+      modelGroup: modelGroupRef.current,
+    }));
+  }
+
+  return <group ref={modelGroupRef} scale={transform.scale} position={transform.position}>
+    <primitive object={scene} onPointerDown={handlePointerDown} onPointerUp={handlePointerUp} />
+    {selection && <SurfaceMarker position={selection.position} normal={selection.normal} />}
   </group>;
 }
 

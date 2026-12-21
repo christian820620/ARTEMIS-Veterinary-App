@@ -30,6 +30,14 @@ The actual asset path is `/models/canine/low-poly-german-shepherd-dog-3d-model-f
 
 The browser-verified controls are mouse drag rotation, scroll-wheel zoom, right-button pan, and reset to the initial fitted camera. The canvas has a responsive bounded height and does not introduce page-level horizontal overflow.
 
+## Phase 7.2 surface selection
+
+The viewer now has a default navigation mode and an explicit **Select surface** mode. Navigation keeps OrbitControls rotation, zoom, pan, and reset behavior without creating selections. In selection mode, React Three Fiber pointer events use the actual ray intersection on the loaded mesh. A pointer-up creates a selection only when the pointer moved no more than six CSS pixels from pointer-down, so rotation drags do not accidentally select or replace a point.
+
+The stored selection is serializable and contains the model ID, patient ID, mesh name (or Three.js mesh UUID when unnamed), face index, model-local position, and model-local normal when available. The world-space intersection point is transformed with the fitted centering/scaling group’s `worldToLocal`. The face normal is first transformed from mesh-local space through the mesh world matrix and then into the fitted group’s local space. A small ARTEMIS accent marker is rendered under that same group, offset along the local normal, with depth testing enabled and raycasting disabled.
+
+Selection is intentionally limited to one active surface location. A new intentional click replaces it; Clear selection removes it; exiting selection mode does not remove it; changing patient/model clears it; camera reset does not remove it. This model-local representation is the foundation for later annotations or highlighting without claiming that the single mesh exposes organs or anatomical layers.
+
 ## Initial viewer direction
 
 The current viewer should provide camera controls, surface selection, visual markers, and annotations. A raycast can identify a hit on the supplied mesh, but its single mesh/primitive does not expose semantic body-part identities. A selected point must not be presented as an independently selectable organ or anatomical layer.
@@ -44,5 +52,5 @@ Keep model selection species-neutral so a future feline GLB can use the same vie
 
 - The current asset cannot support independently selectable organs or anatomical layers without a different or augmented model.
 - The model has no animation data; do not design interactions that depend on animation.
-- Confirm scale, orientation, origin, visible surface selection, marker alignment, and rendering performance in the viewer when implementation is authorized.
-- The asset is currently nested under a descriptive directory and has a filename containing a space. Vite currently serves it at `/models/canine/low-poly-german-shepherd-dog-3d-model-free/source/German%20shepherd_glb.glb` and copies it into production builds. No viewer component loads it yet.
+- Confirm scale, orientation, origin, visible surface selection, marker alignment, and rendering performance in the viewer when implementation is authorized. Phase 7.2 verifies the supplied canine asset and does not validate a future feline geometry.
+- The asset is nested under a descriptive directory and has a filename containing a space. Vite serves it at `/models/canine/low-poly-german-shepherd-dog-3d-model-free/source/German%20shepherd_glb.glb` and copies it into production builds. The viewer loads it through the model registry.

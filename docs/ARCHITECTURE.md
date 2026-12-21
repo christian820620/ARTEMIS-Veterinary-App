@@ -44,15 +44,21 @@ Keep the viewer reusable across animal species. A proposed viewer boundary accep
 
 The supplied German Shepherd asset is one mesh with no animation data or named anatomical submeshes. Surface selection can identify a hit on that mesh, but the current asset does not provide semantic organ or layer selection. Keep the selected surface, marker, or annotation concept separate from any unverified anatomical interpretation.
 
-### Phase 7.1 viewer modules
+### Phase 7.2 viewer modules
 
 The visualization workspace composes three focused modules:
 
 - `ModelRegistry.js` owns the species-to-asset mapping and availability state, so registering a future feline asset does not require changing the rendering component.
 - `AnimalModel.jsx` owns GLB loading and model-space fitting. It does not interpret anatomy.
 - `AnimalViewer.jsx` owns the canvas, camera, lighting, OrbitControls, loading/error states, and camera reset handle.
+- `selection.js` contains serializable selection conversion and click-versus-drag filtering. It converts the Three.js world intersection point and face normal through the fitted model group into model-local arrays.
+- `SurfaceMarker.jsx` renders one small, depth-tested marker in the fitted model group. It disables raycasting on the marker so it cannot interfere with later animal-surface hits.
 
-`Workspace.jsx` remains responsible for patient-specific presentation and for deciding whether to show the viewer or the species-unavailable state. Viewer controls that are not implemented remain disabled. The model is presented as a representative canine model and not as an exact reconstruction of the selected patient's anatomy.
+`Workspace.jsx` remains responsible for patient-specific presentation, selection-mode state, selection clearing on patient/model changes, and deciding whether to show the viewer or the species-unavailable state. Viewer controls that are not implemented remain disabled. The model is presented as a representative canine model and not as an exact reconstruction of the selected patient's anatomy.
+
+#### Surface selection data flow
+
+When selection mode is active, `AnimalModel` records pointer-down coordinates and accepts a pointer-up only when movement is within the click threshold. The React Three Fiber event supplies the intersected mesh, world-space point, face normal, and face index. The point is converted with `modelGroup.worldToLocal`; the normal is transformed through the mesh world matrix and then into the model group's local space. `Workspace` stores only `{ modelId, patientId, meshId, position, normal, faceIndex }`, all plain serializable values. The marker is rendered under the same fitted group, offset slightly along the local normal, so it remains attached through camera movement, model centering/scaling, and browser resizing.
 
 ## Deferred integrations
 
